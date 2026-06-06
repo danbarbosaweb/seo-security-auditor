@@ -45,35 +45,45 @@ seo-security-auditor/
 
 ## Instalação
 
-### Passo 1 — Copie os arquivos para o projeto
-
-Na raiz do projeto web que será otimizado, crie a pasta `.agents/` e copie os três arquivos:
-
-```
-seu-projeto/
-└── .agents/
-    ├── SKILL.md                    ← skill principal
-    ├── seo-technical-auditor.md    ← sub-skill
-    └── ai-seo-optimizer.md         ← sub-skill
-```
-
-### Passo 2 — Abra o projeto no Claude Code
+### Passo 1 — Clone o repositório
 
 ```bash
-claude
+git clone https://github.com/danbarbosaweb/seo-security-auditor.git
 ```
 
-### Passo 3 — Acione a skill
+---
+
+### Passo 2 — Instale o comando global `/seo-security-auditor`
+
+Copie o `SKILL.md` para a pasta de comandos globais do Claude Code:
+
+**Mac / Linux:**
+```bash
+mkdir -p ~/.claude/commands
+cp seo-security-auditor/SKILL.md ~/.claude/commands/seo-security-auditor.md
+```
+
+**Windows (PowerShell):**
+```powershell
+New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.claude\commands"
+Copy-Item "seo-security-auditor\SKILL.md" "$env:USERPROFILE\.claude\commands\seo-security-auditor.md"
+```
+
+Feito isso, o comando `/seo-security-auditor` fica disponível em **qualquer projeto** que você abrir no Claude Code.
+
+---
+
+### Passo 3 — Prepare o projeto web que será otimizado
+
+Abra o Claude Code na raiz do projeto web e execute:
 
 ```
 /seo-security-auditor
 ```
 
-Ou referencie o arquivo diretamente:
+A skill faz as perguntas iniciais, lê o projeto e executa as 12 etapas automaticamente.
 
-```
-use .agents/SKILL.md
-```
+> **Alternativa sem slash command:** copie `SKILL.md`, `seo-technical-auditor.md` e `ai-seo-optimizer.md` para a pasta `.agents/` do projeto e referencie diretamente com `use .agents/SKILL.md`.
 
 ---
 
