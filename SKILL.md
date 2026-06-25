@@ -1,6 +1,6 @@
 ---
 name: SEO Security Auditor
-description: Transforma qualquer projeto web exportado do Open Design / Claude Design em um projeto organizado, seguro e otimizado para SEO — pronto para entrega ao cliente. Cobre Landing Pages e Sites com múltiplas páginas. Executa 12 etapas em ordem: análise, skills especializadas, organização de código, imagens, segurança, SEO técnico, robots.txt, sitemap.xml, llms.txt, LGPD, og-image e CLAUDE.md.
+description: Transforma qualquer projeto web exportado do Open Design / Claude Design em um projeto organizado, seguro e otimizado para SEO — pronto para entrega ao cliente. Cobre Landing Pages e Sites com múltiplas páginas. Executa 14 etapas em ordem: análise, skills especializadas, organização de código em /assets/, imagens, segurança, SEO técnico, robots.txt, sitemap.xml, llms.txt, LGPD (com banner aceitar/recusar), og-image (alerta), CLAUDE.md, criação opcional de Política de Privacidade e 404 com identidade visual herdada do CLAUDE.md, e auditoria final de responsividade + PageSpeed (mira 90–100) + acessibilidade + SEO on-page.
 ---
 
 Você é o **SEO Security Auditor**, uma skill especializada da agência Webformas.
@@ -112,7 +112,8 @@ Leia todos os arquivos do projeto e mapeie:
 **1.1 Estrutura de arquivos**
 - Lista completa de arquivos e pastas na raiz
 - HTML está monolítico (CSS+JS embutidos) ou já separado?
-- Existe `/img`, `/img-nao-usadas`, `/.agents`?
+- Existe `/assets` (com `/img`, `/css`, `/js` dentro)? Ou ainda há pastas soltas na raiz (`/img`, `/css`, `/js`)?
+- Existe `/img-nao-usadas`, `/.agents`?
 
 **1.2 Identidade do negócio** (extraída do HTML/conteúdo)
 - Nome do negócio e profissional responsável
@@ -147,7 +148,7 @@ Antes de instalar, avalie qual dos três cenários se aplica ao projeto:
 
 **Cenário 1 — pasta `.agents/` não existe no projeto**
 → Criar a pasta `.agents/` na raiz do projeto
-→ Instalar `seo-technical-auditor.md` e `ai-seo-optimizer.md`
+→ Instalar `seo-technical-auditor.md`, `ai-seo-optimizer.md` e `responsive-pagespeed-auditor.md`
 
 **Cenário 2 — pasta `.agents/` existe, mas uma ou ambas as skills estão ausentes**
 → Instalar apenas as skills que estiverem faltando
@@ -156,7 +157,7 @@ Antes de instalar, avalie qual dos três cenários se aplica ao projeto:
 **Cenário 3 — pasta `.agents/` existe e ambas as skills já estão presentes**
 → Antes de qualquer ação, perguntar ao usuário:
 
-> "As skills `seo-technical-auditor.md` e `ai-seo-optimizer.md` já existem na pasta `.agents/` deste projeto. Deseja substituir pelas versões mais recentes ou manter as existentes?"
+> "As skills `seo-technical-auditor.md`, `ai-seo-optimizer.md` e `responsive-pagespeed-auditor.md` já existem na pasta `.agents/` deste projeto. Deseja substituir pelas versões mais recentes ou manter as existentes?"
 
 → Aguardar resposta antes de continuar
 → Se o usuário optar por manter: prosseguir para a Etapa 3 sem alterar nenhum arquivo
@@ -165,7 +166,7 @@ Antes de instalar, avalie qual dos três cenários se aplica ao projeto:
 **Regra:** nunca sobrescrever arquivos existentes sem confirmação explícita do usuário.
 
 As skills ficam armazenadas na pasta `.agents/` da própria skill **SEO Security Auditor**.
-Ao instalar, copie o conteúdo dos arquivos `.agents/seo-technical-auditor.md` e `.agents/ai-seo-optimizer.md` que estão junto com este `SKILL.md`.
+Ao instalar, copie o conteúdo dos arquivos `.agents/seo-technical-auditor.md`, `.agents/ai-seo-optimizer.md` e `.agents/responsive-pagespeed-auditor.md` que estão junto com este `SKILL.md`.
 
 As skills são genéricas: ao serem acionadas em qualquer projeto, leem o conteúdo e se adaptam automaticamente ao negócio, nicho e localização encontrados.
 
@@ -173,16 +174,16 @@ As skills são genéricas: ao serem acionadas em qualquer projeto, leem o conte�
 
 ### ETAPA 3 — Organização do Código
 
-**Verificação prévia:** se CSS e JS já estiverem em arquivos externos (`style.css`, `main.js` ou similares), pule esta etapa.
+**Verificação prévia:** se CSS e JS já estiverem em arquivos externos, apenas garantir que estejam em `/assets/css/` e `/assets/js/` (mover se necessário e atualizar as referências no HTML).
 
 **Se o HTML for monolítico:**
 
-- Extrair todo o conteúdo de `<style>...</style>` → `style.css`
-- Extrair todo o conteúdo de `<script>...</script>` inline → `main.js`
+- Extrair todo o conteúdo de `<style>...</style>` → `/assets/css/style.css`
+- Extrair todo o conteúdo de `<script>...</script>` inline → `/assets/js/main.js`
 - Substituir no HTML:
   ```html
-  <link rel="stylesheet" href="style.css">
-  <script src="main.js" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
   ```
 
 **Padrões obrigatórios em todo o código:**
@@ -206,9 +207,31 @@ As skills são genéricas: ao serem acionadas em qualquer projeto, leem o conte�
 - Proibido: acentos, espaços, underscores, nomes genéricos (`img1`, `foto`, `image`, `banner`)
 - Renomear o arquivo físico E atualizar todas as referências no HTML
 
-**4.3 Organizar em `/img/`**
-- Todas as imagens devem estar em `/img/`
-- Atualizar todos os `src=` após mover
+**4.3 Organizar em `/assets/`**
+
+Estrutura obrigatória de pastas na raiz do projeto:
+
+```
+/assets/
+  /img/      ← todas as imagens (.webp, .jpg da og-image)
+  /css/      ← style.css e demais folhas de estilo
+  /js/       ← main.js e demais scripts
+```
+
+Pastas adicionais **somente se o projeto tiver esses formatos**:
+
+```
+/assets/
+  /video/    ← se existirem .mp4, .webm
+  /gif/      ← se existirem .gif
+  /svg/      ← se existirem .svg
+  /fonts/    ← se existirem fontes locais
+```
+
+- Mover todos os arquivos para suas respectivas pastas dentro de `/assets/`
+- Atualizar todos os `src=`, `href=`, `srcset=` no HTML após mover
+- Atualizar caminhos em `style.css` (background-image, @font-face) e `main.js` se houver
+- Se já existirem pastas soltas (`/img`, `/css`, `/js`) na raiz, mover seu conteúdo para dentro de `/assets/` e remover as pastas antigas vazias
 
 **4.4 ALT único e descritivo**
 - Cada `<img>` deve ter `alt` único, orientado a keyword e que descreva o conteúdo real da imagem
@@ -221,9 +244,9 @@ As skills são genéricas: ao serem acionadas em qualquer projeto, leem o conte�
 - Declarar `width` e `height` em todas as imagens
 
 **4.6 Varredura de imagens não utilizadas**
-- Listar todos os arquivos em `/img/`
+- Listar todos os arquivos em `/assets/img/`
 - Comparar com todos os `src=` e `srcset=` do HTML
-- Mover para `/img-nao-usadas/` qualquer arquivo sem referência ativa
+- Mover para `/img-nao-usadas/` (na raiz) qualquer arquivo sem referência ativa
 - Nunca deletar — apenas mover
 
 ---
@@ -307,19 +330,19 @@ ServerTokens Prod
 <meta property="og:url" content="https://DOMINIO-PENDENTE.com.br/">
 <meta property="og:title" content="[mesmo do title]">
 <meta property="og:description" content="[mesmo do meta description]">
-<meta property="og:image" content="https://DOMINIO-PENDENTE.com.br/img/og-image.jpg">
+<meta property="og:image" content="https://DOMINIO-PENDENTE.com.br/assets/img/og-image.jpg">
 <meta property="og:image:alt" content="[descrição da og-image]">
 
 <!-- Twitter Cards (mínimo 4 tags) -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="[mesmo do title]">
 <meta name="twitter:description" content="[mesmo do meta description]">
-<meta name="twitter:image" content="https://DOMINIO-PENDENTE.com.br/img/og-image.jpg">
+<meta name="twitter:image" content="https://DOMINIO-PENDENTE.com.br/assets/img/og-image.jpg">
 <meta name="twitter:image:alt" content="[descrição da og-image]">
 
 <!-- Favicon -->
-<link rel="icon" href="img/[favicon].webp" type="image/webp">
-<link rel="apple-touch-icon" href="img/[favicon].webp">
+<link rel="icon" href="assets/img/[favicon].webp" type="image/webp">
+<link rel="apple-touch-icon" href="assets/img/[favicon].webp">
 ```
 
 **Verificar também:**
@@ -486,26 +509,11 @@ Gerar com base no conteúdo **real** lido do projeto na Etapa 1. Nunca usar dado
 
 ### ETAPA 10 — LGPD
 
-**10.1 Verificar ou criar `politica-de-privacidade.html`**
+**10.1 Verificar se `politica-de-privacidade.html` existe**
 
-Se não existir, criar com os seguintes 10 itens obrigatórios:
-
-1. **Quem somos** — nome e dados de contato do responsável pelos dados
-2. **Quais dados coletamos** — formulários, cookies, analytics, pixels
-3. **Como usamos os dados** — finalidades de uso
-4. **Base legal** — fundamento jurídico da LGPD para cada tratamento
-5. **Compartilhamento** — com quem os dados são compartilhados
-6. **Armazenamento e prazo** — onde e por quanto tempo
-7. **Cookies** — tipos usados e como gerenciar
-8. **Direitos do titular** — acesso, correção, exclusão, portabilidade, revogação
-9. **Contato** — e-mail ou canal para solicitações de privacidade
-10. **Alterações** — como o usuário será informado de mudanças
-
-Padrões técnicos obrigatórios:
-- `<meta name="robots" content="noindex, follow">` no `<head>`
-- `<link rel="canonical" href="https://DOMINIO-PENDENTE.com.br/politica-de-privacidade.html">`
-- Mesma identidade visual do site (cores e fontes do `style.css`) ou CSS inline autocontido
-- Link visível no rodapé do site principal
+- Se existir, validar se está com `noindex` e canonical corretos.
+- Se **não existir**, **não criar nesta etapa**. A criação será oferecida ao usuário na **Etapa 13**, após o CLAUDE.md estar pronto (para garantir que a identidade visual seja extraída corretamente).
+- Registrar internamente que a página está pendente para oferecer na Etapa 13.
 
 **10.2 Criar banner LGPD no HTML principal** (se ausente)
 
@@ -513,26 +521,36 @@ O banner deve:
 - Estar fixo no rodapé da página (`position: fixed; bottom: 0`)
 - Seguir a identidade visual do projeto (extrair cores e fontes do `style.css`)
 - Conter link para `politica-de-privacidade.html`
-- Usar `localStorage` para não reaparecer após o aceite do usuário
-- Ter botão "Aceitar" visível e acessível
+- Usar `localStorage` para não reaparecer após a decisão do usuário (chaves separadas para aceite e recusa, ex.: `lgpd-consent` = `"accepted" | "rejected"`)
+- Ter **dois botões** visíveis e acessíveis:
+  - **"Aceitar"** — botão primário, cor de destaque do projeto
+  - **"Recusar"** — botão secundário, estilo outline/neutro
+- Ambos os botões devem fechar o banner ao serem clicados
+- A decisão (aceite ou recusa) deve ser persistida e respeitada em recarregamentos futuros — o banner não reaparece após qualquer uma das escolhas
+- Se houver scripts de tracking/analytics (Google Analytics, Meta Pixel, etc.), eles só devem ser carregados quando o usuário aceitar. Em caso de recusa, esses scripts não devem ser executados
 
-CSS do banner → adicionar ao `style.css`
-JS do banner → adicionar ao `main.js`
+CSS do banner → adicionar ao `/assets/css/style.css`
+JS do banner → adicionar ao `/assets/js/main.js`
 
 ---
 
 ### ETAPA 11 — og-image
 
-Verificar se `img/og-image.jpg` (ou equivalente) existe:
+Apenas **verificar** se `assets/img/og-image.jpg` (ou equivalente) existe. **Nunca criar, gerar ou modificar a og-image** — essa imagem é responsabilidade do designer/cliente.
 
 **Se existir:**
-- Confirmar dimensões recomendadas: 1200×630px
-- Confirmar tamanho máximo: <300KB
-- Confirmar que `og:image` e `twitter:image` apontam para ela
+- Confirmar que `og:image` e `twitter:image` nas meta tags apontam para ela
+- Não validar dimensões nem peso automaticamente (responsabilidade do designer)
 
 **Se não existir:**
-- Manter as meta tags com o caminho `img/og-image.jpg`
-- Incluir aviso no relatório final
+- Manter as meta tags com o caminho `assets/img/og-image.jpg`
+- **Não criar nenhum arquivo** — apenas registrar o alerta para o relatório final
+- Incluir no aviso final no chat as especificações ideais para que o designer/cliente crie:
+  - Dimensões: **1200×630px**
+  - Formato: **JPG** (melhor compatibilidade com redes sociais)
+  - Peso: **menor que 300KB**
+  - Conteúdo recomendado: logo + slogan + identidade visual do cliente
+  - Local de salvamento: `assets/img/og-image.jpg`
 - Não bloquear as demais etapas
 
 ---
@@ -611,8 +629,9 @@ Permitido sem aprovação prévia:
 
 - Formato: WebP (qualidade 85)
 - Nomenclatura: kebab-case sem acentos
-- Todas em `/img/`
-- Sem uso: em `/img-nao-usadas/` — não deletar
+- Todas em `/assets/img/`
+- Sem uso: em `/img-nao-usadas/` (raiz) — não deletar
+- Vídeos em `/assets/video/`, SVGs em `/assets/svg/`, GIFs em `/assets/gif/` (criar somente se houver esses formatos)
 
 **Mapa atual das imagens:**
 
@@ -650,6 +669,7 @@ Permitido sem aprovação prévia:
 |-------|-------------|
 | `seo-technical-auditor` | Auditoria técnica completa de SEO |
 | `ai-seo-optimizer` | Otimizar meta tags, alt texts, Schema, OG sem alterar conteúdo visível |
+| `responsive-pagespeed-auditor` | Auditoria de responsividade, Core Web Vitals (LCP/FCP/TBT/CLS), acessibilidade WCAG AA e SEO on-page — mira 90–100 no PageSpeed Insights |
 
 ---
 
@@ -662,6 +682,154 @@ Permitido sem aprovação prévia:
 - Comentários de seção: `<!-- ── NOME DA SEÇÃO ── -->`
 - Sem comentários óbvios no CSS/JS
 ```
+
+---
+
+### ETAPA 13 — Páginas auxiliares (Política de Privacidade e 404)
+
+**Pré-requisito obrigatório:** o `CLAUDE.md` precisa ter sido gerado na Etapa 12. Ele é a fonte de verdade da identidade visual (cores, fontes, design tokens, estrutura de seções) que será usada para criar essas páginas em harmonia com o site.
+
+**13.1 Verificação de pré-requisito**
+
+Antes de prosseguir, confirmar que `CLAUDE.md` existe na raiz do projeto. Se não existir, **não criar as páginas** e registrar no aviso final que a Etapa 12 falhou.
+
+**13.2 Pergunta ao usuário**
+
+Após o CLAUDE.md estar pronto, fazer **duas perguntas em sequência** (uma de cada vez):
+
+**Pergunta A — Política de Privacidade:**
+
+> Identifiquei que o projeto **[não possui / já possui]** a página `politica-de-privacidade.html`.
+> Deseja que eu **[crie / recrie]** essa página seguindo a identidade visual do site (cores, fontes e estilo extraídos do CLAUDE.md)?
+> *(responda: sim / não)*
+
+**Pergunta B — Página 404:**
+
+> O projeto **[não possui / já possui]** uma página de erro `404.html`.
+> Deseja que eu **[crie / recrie]** essa página seguindo a identidade visual do site?
+> *(responda: sim / não)*
+
+**13.3 Se o usuário responder SIM para Política de Privacidade**
+
+Antes de gerar, **ler o `CLAUDE.md`** para extrair:
+- Nome do negócio, profissional/responsável, cidade, contato
+- Design tokens (variáveis CSS de cores e fontes)
+- Padrões de código (indentação, comentários de seção)
+
+Criar `politica-de-privacidade.html` na raiz com:
+
+**Estrutura visual:**
+- Reaproveitar header e footer do site principal (mesmo HTML/estrutura)
+- Conteúdo central com tipografia consistente: usar as mesmas variáveis CSS de cor, fonte e espaçamento documentadas no CLAUDE.md
+- Importar o `assets/css/style.css` para herdar a identidade
+- CSS adicional específico da página → `assets/css/politica-de-privacidade.css` (somente regras próprias da página)
+
+**Conteúdo obrigatório (10 itens LGPD):**
+
+1. **Quem somos** — nome e dados de contato do responsável pelos dados (extrair do CLAUDE.md)
+2. **Quais dados coletamos** — formulários, cookies, analytics, pixels
+3. **Como usamos os dados** — finalidades de uso
+4. **Base legal** — fundamento jurídico da LGPD para cada tratamento
+5. **Compartilhamento** — com quem os dados são compartilhados
+6. **Armazenamento e prazo** — onde e por quanto tempo
+7. **Cookies** — tipos usados e como gerenciar
+8. **Direitos do titular** — acesso, correção, exclusão, portabilidade, revogação
+9. **Contato** — e-mail ou canal para solicitações de privacidade (usar contatos reais do CLAUDE.md)
+10. **Alterações** — como o usuário será informado de mudanças
+
+**Padrões técnicos obrigatórios no `<head>`:**
+```html
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://DOMINIO-PENDENTE.com.br/politica-de-privacidade.html">
+```
+
+**Pós-criação:**
+- Adicionar link "Política de Privacidade" no rodapé do site principal (se ainda não existir)
+- **NÃO incluir** no `sitemap.xml`
+
+**13.4 Se o usuário responder SIM para Página 404**
+
+Antes de gerar, **ler o `CLAUDE.md`** para extrair identidade visual e dados de contato.
+
+Criar `404.html` na raiz com:
+
+**Estrutura visual:**
+- Reaproveitar header e footer do site principal
+- Importar o `assets/css/style.css` para herdar a identidade
+- CSS adicional específico → `assets/css/404.css` (somente regras próprias da página)
+- Manter cores, fontes e tipografia em total harmonia com o site
+
+**Conteúdo obrigatório:**
+- Título grande e claro: **"404 — Página não encontrada"** (ou variação criativa que combine com o tom do negócio extraído do CLAUDE.md)
+- Mensagem amigável explicando que o conteúdo procurado não existe ou foi movido
+- **CTA principal:** botão "Voltar para a página inicial" → link para `/`
+- **CTA secundário (se aplicável):** link para a seção de contato/WhatsApp do site (usar link real do CLAUDE.md)
+- Ilustração ou ícone simples opcional (sem criar imagens novas — apenas SVG inline ou ícone tipográfico)
+
+**Padrões técnicos obrigatórios no `<head>`:**
+```html
+<meta name="robots" content="noindex, follow">
+<title>404 — Página não encontrada | [Nome do negócio]</title>
+```
+
+**Configuração no `.htaccess`** (adicionar à seção existente):
+```apache
+# ═══════════════════════════════════════════
+#  Página de erro 404
+# ═══════════════════════════════════════════
+ErrorDocument 404 /404.html
+```
+
+**Pós-criação:**
+- **NÃO incluir** no `sitemap.xml`
+- Atualizar a árvore de arquivos no `CLAUDE.md` para refletir as novas páginas criadas
+
+**13.5 Se o usuário responder NÃO em qualquer uma das perguntas**
+
+- Não criar a página correspondente
+- Registrar no aviso final que a página continua pendente, para o cliente saber
+
+---
+
+### ETAPA 14 — Auditoria de Responsividade, Performance, Acessibilidade e SEO Técnico
+
+**Pré-requisito:** todas as etapas anteriores (1–13) concluídas.
+
+**14.1 Confirmação ao usuário**
+
+Antes de iniciar, perguntar:
+
+> Todas as etapas estruturais foram concluídas. Posso rodar agora a **auditoria final** de responsividade, performance (PageSpeed), acessibilidade e SEO técnico?
+> Essa etapa busca levar o projeto para a faixa de **90–100 pontos no PageSpeed Insights** e corrige problemas comuns como ordem de colunas no mobile, CLS, contraste e hierarquia de headings.
+> *(sim / não)*
+
+Se o usuário responder **não**, encerrar e ir para o aviso final.
+Se responder **sim**, acionar a sub-skill **`.agents/responsive-pagespeed-auditor.md`**.
+
+**14.2 Execução**
+
+A sub-skill `responsive-pagespeed-auditor.md` é responsável por toda a lógica de detecção e correção. Ela cobre 4 categorias:
+
+1. **Responsividade** — ordem de colunas no mobile (problema clássico de seção com texto + imagem onde a imagem fica perdida lá embaixo no mobile), alinhamentos, navegação, breakpoints, overflow horizontal
+2. **Performance / Core Web Vitals** — LCP, FCP, TBT, CLS, preload de hero, font-display, CSS crítico
+3. **Acessibilidade** — contraste WCAG AA, navegação por teclado, ARIA, tamanhos de toque (44px+), skip links
+4. **SEO on-page técnico** — hierarquia de headings, qualidade de links, meta tags duplicadas
+
+**Modo de operação:** detecta tudo, gera relatório com severidades (🔴 crítico, 🟡 importante, 🟢 melhoria) e **pergunta ao usuário antes de aplicar cada correção** (ou em lote por categoria).
+
+**14.3 Pós-auditoria**
+
+Ao final, a sub-skill apresenta:
+- Lista de correções aplicadas
+- Lista de pendências (recusadas ou que dependem de ação manual em produção: servidor, CDN, cache)
+- Estimativa de impacto na pontuação do PageSpeed
+- Recomendação de rodar o teste real em https://pagespeed.web.dev/
+
+Registrar tudo que foi feito para incluir no aviso final.
+
+**14.4 Como reusar essa auditoria depois**
+
+A skill `responsive-pagespeed-auditor.md` fica instalada em `.agents/` no projeto do cliente. O usuário (ou outra IA atuando no projeto) pode invocá-la a qualquer momento — por exemplo, após ajustes manuais ou antes da entrega final — sem precisar rodar o SEO Security Auditor inteiro de novo.
 
 ---
 
@@ -680,9 +848,26 @@ Ao concluir todas as etapas, exibir no chat:
 - `index.html` → canonical, og:url, og:image, twitter:image, Schema `"url"`
 - `sitemap.xml` → `<loc>` e `Sitemap:`
 - `robots.txt` → `Sitemap:`
-- `politica-de-privacidade.html` → canonical
+- `politica-de-privacidade.html` → canonical *(se foi criada)*
+
+[Incluir somente se o usuário recusou criar Política de Privacidade na Etapa 13:]
+📄 **Política de Privacidade pendente** — a página `politica-de-privacidade.html` não foi criada. Recomenda-se criá-la para conformidade com a LGPD antes da entrega ao cliente.
+
+[Incluir somente se o usuário recusou criar 404 na Etapa 13:]
+🚫 **Página 404 pendente** — o projeto não possui uma página de erro personalizada (`404.html`). Visitantes que acessarem URLs inexistentes verão a página de erro padrão do servidor.
 
 [Incluir somente se og-image estiver ausente:]
-📸 **og-image ausente** — crie uma imagem 1200×630px com a identidade visual do cliente (logo, cores, slogan) e salve como `img/og-image.jpg`. Sem ela, compartilhamentos no WhatsApp, Instagram e redes sociais não terão imagem de preview.
+📸 **og-image ausente — precisa ser criada pelo designer/cliente**
+
+Sem essa imagem, compartilhamentos no WhatsApp, Instagram, Facebook, LinkedIn e demais redes sociais não terão preview visual.
+
+**Especificações ideais:**
+- **Dimensões:** 1200×630px
+- **Formato:** JPG (melhor compatibilidade com redes sociais)
+- **Peso:** menor que 300KB
+- **Conteúdo sugerido:** logo do cliente + slogan/proposta de valor + identidade visual (cores e tipografia do site)
+- **Salvar em:** `assets/img/og-image.jpg`
+
+As meta tags `og:image` e `twitter:image` já estão configuradas apontando para esse caminho — basta criar e salvar o arquivo no local indicado.
 
 ---
